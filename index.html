@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mukul Vyas | Cyber-Tactile Skeuomorphic Portfolio</title>
+    <meta name="description" content="Tactile retro-futuristic skeuomorphic portfolio of Mukul Vyas - Digital Marketing Intern and Frontend Developer.">
+
+    <!-- Open Graph / Social Media Meta Tags -->
+    <meta property="og:title" content="Mukul Vyas | Portfolio">
+    <meta property="og:description" content="Digital Marketing Intern and Frontend Developer.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="./assets/macbook-hero.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <!-- Favicon (Update path to your actual icon) -->
+    <link rel="icon" type="image/png" href="./assets/favicon.png">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800;900&family=Share+Tech+Mono&family=Caveat:wght@700&display=swap" rel="stylesheet">
+
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web" defer></script>
+
+    <!-- Devicon for Tech Logos -->
+    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
+
+    <!-- Core Stylesheet -->
+    <link rel="stylesheet" href="./css/style.css">
+
+    <!-- JSON-LD SEO Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Mukul Vyas",
+      "jobTitle": "Digital Marketing Intern & Frontend Developer",
+      "url": "https://github.com/NPC-9509",
+      "sameAs": [
+        "https://www.linkedin.com/in/mukul-vyas-hey/",
+        "https://github.com/NPC-9509",
+        "https://www.instagram.com/_mukul_vyas_/"
+      ],
+      "knowsAbout": [
+        "Digital Marketing",
+        "Frontend Development",
+        "Social Media Marketing",
+        "SEO Optimization",
+        "Content Creation",
+        "Video Editing",
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "React"
+      ],
+      "worksFor": {
+        "@type": "Organization",
+        "name": "Swaastik Solutions"
+      },
+      "alumniOf": {
+        "@type": "EducationalOrganization",
+        "name": "Parul University"
+      }
+    }
+    </script>
+</head>
+<body>
+
+    <!-- System Boot Overlay -->
+    <div id="boot-screen" class="boot-screen">
+        <div class="boot-text" id="boot-text"></div>
+    </div>
+
+    <div class="console-container" id="system-frame">
+        <div id="home" style="position: absolute; top: 0; left: 0; width: 1px; height: 1px;"></div>
+
+        <!-- Panel Screws -->
+        <div class="screw screw-tl"></div>
+        <div class="screw screw-tr"></div>
+        <div class="screw screw-bl"></div>
+        <div class="screw screw-br"></div>
+
+        <!-- ==========================================
+             Console Header & Brand Plate
+             ========================================== -->
+        <header class="console-header">
+            <div class="brand-plate">
+                <div class="brand-logo">MUKUL VYAS<span>.</span></div>
+                <div class="model-number">SYS-OP // EXT-2026 // MODEL-M</div>
+            </div>
+            
+            <div class="system-status">
+                <div class="status-indicator">
+                    <span>SYS PWR</span>
+                    <div class="led-light led-green active" id="pwr-led" aria-label="System Power LED Indicator"></div>
+                </div>
+                <div class="status-indicator">
+                    <span>AUDIO</span>
+                    <div class="led-light led-amber" id="audio-led" aria-label="Audio Feedback LED Indicator"></div>
+                </div>
+                <div class="status-indicator">
+                    <span>LINK</span>
+                    <div class="led-light led-amber blinking" id="link-led" aria-label="Network Link LED Indicator"></div>
+                </div>
+            </div>
+        </header>
+
+        <!-- ==========================================
+             Central CRT Monitor (Hero Display)
+             ========================================== -->
+        <div class="monitor-bezel">
+            <div class="crt-screen-container crt-flicker" id="crt-screen-container">
+                <div class="crt-warp">
+                    <canvas id="matrix-canvas"></canvas>
+                    <main class="crt-screen" id="crt-screen">
+                        <div class="crt-history" id="crt-history">
+                            
+                            <!-- CRT Screen Contents: HOME -->
+                            <div class="crt-content active" id="sec-home">
+                                <div class="crt-title">SYSTEM_INITIALIZED</div>
+                                <p class="crt-p"><span class="crt-highlight">> PROFILE LOADED: MUKUL VYAS</span></p>
+                                <p class="crt-p">> ROLE: DIGITAL MARKETING INTERN // FRONTEND DEVELOPER</p>
+                                <p class="crt-p" id="typewriter-subtext">> Loading system credentials... Done.</p>
+                                <br>
+                                <p class="crt-p" style="font-size: 1.25rem; color: #fff; border-left: 3px solid var(--crt-text); padding-left: 10px;">
+                                    "Passionate about creating engaging digital experiences that combine creativity, marketing, and technology."
+                                </p>
+                                <br>
+                                <p class="crt-p">> SYSTEM COMMANDS:</p>
+                                <div style="display: flex; gap: 15px; margin-top: 10px;">
+                                    <a href="./assets/resume.pdf" class="crt-link" download="Mukul_Vyas_Resume.pdf">[DOWNLOAD_MEMO_RESUME]</a>
+                                        <a href="#contact" class="crt-link">[COLLABORATE_RUN]</a>
+                                </div>
+                            </div>
+
+                            <!-- CRT Screen Contents: ABOUT -->
+                            <div class="crt-content" id="crt-about">
+                                <div class="crt-title">ABOUT_ME.EXE</div>
+                                <p class="crt-p">> LOADING BIOGRAPHY... DONE.</p>
+                                <p class="crt-p">> ACCESSING SKILL DATABASE...</p>
+                                <p class="crt-p">> VERIFYING ACHIEVEMENTS...</p>
+                                <br>
+                                <p class="crt-p">> SYSTEM STATUS: READY TO EXPLORE MANILA FOLDERS.</p>
+                            </div>
+
+                            <!-- CRT Screen Contents: SERVICES -->
+                            <div class="crt-content" id="crt-services">
+                                <div class="crt-title">SERVICES.SYS</div>
+                                <p class="crt-p">> INITIALIZING PROTOCOLS...</p>
+                                <p class="crt-p">> MODULE 1: WEB DEVELOPMENT [ONLINE]</p>
+                                <p class="crt-p">> MODULE 2: SEO OPTIMIZATION [ONLINE]</p>
+                                <p class="crt-p">> MODULE 3: CREATIVE CONTENT [ONLINE]</p>
+                                <br>
+                                <p class="crt-p">> VIEWING INDUSTRIAL RACK MODULES...</p>
+                            </div>
+
+                            <!-- CRT Screen Contents: PROJECTS -->
+                            <div class="crt-content" id="crt-projects">
+                                <div class="crt-title">PROJECT_ARCHIVE.DAT</div>
+                                <p class="crt-p">> ACCESSING VISUAL LOGS...</p>
+                                <p class="crt-p">> DECRYPTING POLAROID ASSETS...</p>
+                                <br>
+                                <p class="crt-p" style="color: #fff;">> CLICK ANY POLAROID TO ENLARGE VISUAL DATA.</p>
+                            </div>
+
+                            <!-- CRT Screen Contents: EXPERIENCE -->
+                            <div class="crt-content" id="crt-experience">
+                                <div class="crt-title">TIMELINE.LOG</div>
+                                <p class="crt-p">> PARSING CAREER DATA...</p>
+                                <p class="crt-p">> EXTRACTING CIRCUIT BOARD TRACES...</p>
+                                <br>
+                                <p class="crt-p">> DISPLAYING WORK EXPERIENCE TIMELINE BELOW.</p>
+                            </div>
+
+                            <!-- CRT Screen Contents: CONTACT -->
+                            <div class="crt-content" id="crt-contact">
+                                <div class="crt-title">COMM_LINK.SH</div>
+                                <p class="crt-p">> ESTABLISHING SECURE CONNECTION...</p>
+                                <p class="crt-p">> GENERATING TYPEWRITER MEMO FORM...</p>
+                                <br>
+                                <p class="crt-p" style="color: #ff9d00; text-shadow: 0 0 10px #ff9d00;">> WAITING FOR OPERATOR INPUT...</p>
+                            </div>
+                        </div>
+
+                        <!-- CRT CLI Command Line -->
+                        <div class="crt-cli-line">
+                            <span class="crt-prompt">guest@mukul-sysop:~#</span>
+                            <input type="text" id="crt-terminal-input" placeholder="Type 'help'..." autocomplete="off" spellcheck="false">
+                        </div>
+                    </main>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==========================================
+             Interactive Widgets Panel
+             ========================================== -->
+        <section class="control-dashboard">
+            
+            <!-- Left Side: Custom Keypad & Toggles -->
+            <div class="beveled-panel">
+                <div class="beveled-panel-title">Dashboard Control Deck</div>
+                
+                <div class="button-grid">
+                    <a href="#home" class="push-button btn-blue" data-target="home" aria-label="Go to Home section">Home</a>
+                    <a href="#about" class="push-button" style="text-decoration: none;" data-target="about" aria-label="Go to About section">About</a>
+                    <a href="#services" class="push-button" style="text-decoration: none;" data-target="services" aria-label="Go to Services section">Services</a>
+                    <a href="#projects" class="push-button" style="text-decoration: none;" data-target="projects" aria-label="Go to Projects section">Projects</a>
+                    <a href="#experience" class="push-button" style="text-decoration: none;" data-target="experience" aria-label="Go to Experience section">Experience</a>
+                    <a href="#contact" class="push-button btn-red" style="text-decoration: none;" data-target="contact" aria-label="Go to Contact section">Contact</a>
+                </div>
+
+                <div class="panel-divider"></div>
+
+                <div class="switches-row">
+                    <div class="switch-container">
+                        <span class="switch-label">CRT Power</span>
+                        <label class="toggle-switch-wrapper" for="crt-power-checkbox">
+                            <input type="checkbox" id="crt-power-checkbox" checked>
+                            <span class="lever"></span>
+                        </label>
+                    </div>
+                    <div class="switch-container">
+                        <span class="switch-label">Audio Synth</span>
+                        <label class="toggle-switch-wrapper" for="audio-toggle-checkbox">
+                            <input type="checkbox" id="audio-toggle-checkbox">
+                            <span class="lever"></span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Side: Stats Circular Gauges -->
+            <div class="beveled-panel">
+                <div class="beveled-panel-title">System Gauges & Stats</div>
+                
+                <div class="gauges-row">
+                    <!-- Gauge 1: Projects -->
+                    <div class="rotary-gauge-wrapper">
+                        <div class="rotary-gauge">
+                            <div class="gauge-face">
+                                <div class="gauge-tick tick-0"></div>
+                                <div class="gauge-tick tick-25"></div>
+                                <div class="gauge-tick tick-50"></div>
+                                <div class="gauge-tick tick-75"></div>
+                                <div class="gauge-tick tick-100"></div>
+                                <div class="gauge-needle" id="gauge-needle-projects"></div>
+                                <div class="gauge-cap"></div>
+                                <div class="gauge-value" id="val-projects">0</div>
+                            </div>
+                        </div>
+                        <span class="gauge-label">Projects</span>
+                    </div>
+
+                    <!-- Gauge 2: Website Deployments -->
+                    <div class="rotary-gauge-wrapper">
+                        <div class="rotary-gauge">
+                            <div class="gauge-face">
+                                <div class="gauge-tick tick-0"></div>
+                                <div class="gauge-tick tick-25"></div>
+                                <div class="gauge-tick tick-50"></div>
+                                <div class="gauge-tick tick-75"></div>
+                                <div class="gauge-tick tick-100"></div>
+                                <div class="gauge-needle" id="gauge-needle-deploy"></div>
+                                <div class="gauge-cap"></div>
+                                <div class="gauge-value" id="val-deploy">0</div>
+                            </div>
+                        </div>
+                        <span class="gauge-label">Websites</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Row: Social Network Uplinks -->
+            <div class="beveled-panel" style="grid-column: 1 / -1;">
+                <div class="beveled-panel-title" style="display: flex; justify-content: space-between; align-items: center;">
+                    <span>External Comms Uplink</span>
+                    <span class="status-indicator" style="font-size: 0.65rem;"><div class="led-light led-amber blinking" id="uplink-led"></div> <span id="uplink-status-text">AWAITING TARGET</span></span>
+                </div>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem;">
+                    <button class="push-button social-btn" data-url="https://github.com/NPC-9509" aria-label="Connect to GitHub">
+                        <i class="devicon-github-original" style="font-size: 1.4rem; margin-bottom: 4px; display: block;"></i> <span class="btn-text">GITHUB</span>
+                    </button>
+                    <button class="push-button btn-blue social-btn" data-url="https://linkedin.com" aria-label="Connect to LinkedIn">
+                        <i class="devicon-linkedin-plain" style="font-size: 1.4rem; margin-bottom: 4px; display: block;"></i> <span class="btn-text">LINKEDIN</span>
+                    </button>
+                    <button class="push-button btn-red social-btn" data-url="https://instagram.com" aria-label="Connect to Instagram">
+                        <i class="ph-bold ph-instagram-logo" style="font-size: 1.4rem; margin-bottom: 4px; display: block;"></i> <span class="btn-text">INSTAGRAM</span>
+                    </button>
+                </div>
+            </div>
+
+        </section>
+
+        <div class="panel-divider"></div>
+
+        <!-- ==========================================
+             About Manila Folders
+             ========================================== -->
+        <section id="about" class="about-folder-section">
+            <div class="folder-tabs">
+                <button class="folder-tab active" data-tab="tab-bio">Profile Memo</button>
+                <button class="folder-tab" data-tab="tab-skills">Core Skills</button>
+                <button class="folder-tab" data-tab="tab-education">Achievements</button>
+            </div>
+            
+            <div class="folder-content">
+                <!-- Tab: Bio -->
+                <div class="tab-pane active" id="tab-bio">
+                    <div class="bio-layout">
+                        <div class="bio-text">
+                            <h2 class="text-2xl font-bold mb-4" style="color: #fff; text-shadow: 1px 1px 0 #000;">PROFILE DOCUMENTATION // MUKUL VYAS</h2>
+                            <p class="mb-4 leading-relaxed text-slate-300">
+                                Hi, I'm Mukul Vyas, a passionate Digital Marketing Intern and Frontend Developer with skills in Social Media Marketing, SEO, Content Creation, Video Editing, and modern web technologies. I enjoy creating engaging digital experiences that combine creativity, marketing, and technology.
+                            </p>
+                            <p class="mb-4 leading-relaxed text-slate-300">
+                                My expertise includes managing social media campaigns, creating visual and video content, optimizing websites for better visibility, and developing responsive, user-friendly frontend interfaces. I am constantly learning new tools, design trends, and technologies to improve my skills and deliver impactful digital solutions.
+                            </p>
+                            <p class="leading-relaxed text-slate-300">
+                                Whether it's growing a brand's online presence, designing engaging content, editing promotional videos, or building modern frontend experiences, I enjoy turning ideas into meaningful digital experiences.
+                            </p>
+                        </div>
+                        <div class="bio-photo-container">
+                            <div class="profile-photo-card">
+                                <div class="profile-photo-tape-top"></div>
+                                <div class="profile-photo-frame">
+                                    <img src="./assets/profile.png?v=2" alt="Mukul Vyas Profile Photo" class="profile-photo" loading="lazy" decoding="async">
+                                </div>
+                                <div class="profile-photo-caption">MUKUL VYAS // SYS-OP</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tab: Skills -->
+                <div class="tab-pane" id="tab-skills">
+                    <h2 class="text-2xl font-bold mb-4" style="color: #fff; text-shadow: 1px 1px 0 #000;">TECHNICAL STACK SPECIFICATIONS</h2>
+                    <div class="skills-grid">
+                        <div class="skill-tag"><i class="devicon-html5-plain"></i> HTML5</div>
+                        <div class="skill-tag"><i class="devicon-css3-plain"></i> CSS3</div>
+                        <div class="skill-tag"><i class="devicon-javascript-plain"></i> JavaScript</div>
+                        <div class="skill-tag"><i class="devicon-react-original"></i> React</div>
+                        <div class="skill-tag"><i class="devicon-python-plain"></i> Python</div>
+                        <div class="skill-tag"><i class="devicon-wordpress-plain"></i> WordPress</div>
+                        <div class="skill-tag"><i class="devicon-figma-plain"></i> Figma</div>
+                        <div class="skill-tag"><i class="devicon-github-original"></i> GitHub</div>
+                        <div class="skill-tag"><i class="devicon-canva-original"></i> Canva</div>
+                        <div class="skill-tag"><i class="ph-fill ph-google-logo"></i> Analytics</div>
+                        <div class="skill-tag"><i class="ph-bold ph-meta-logo"></i> Meta Ads</div>
+                        <div class="skill-tag"><i class="ph-bold ph-shield-check"></i> Security</div>
+                    </div>
+                </div>
+
+                <!-- Tab: Education -->
+                <div class="tab-pane" id="tab-education">
+                    <h2 class="text-2xl font-bold mb-4" style="color: #fff; text-shadow: 1px 1px 0 #000;">EDUCATION & AWARDS LOG</h2>
+                    <div style="margin-bottom: 1.5rem;">
+                        <h3 class="font-bold text-lg" style="color: var(--crt-text);">Integrated Master of Computer Applications (Cybersecurity)</h3>
+                        <p class="text-slate-400 text-sm">Parul University, Vadodara, India | Graduated: 2025</p>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-lg mb-2" style="color: var(--crt-text);">Notable Achievements</h3>
+                        <ul class="space-y-2 text-slate-300" style="list-style: none;">
+                            <li><i class="ph-fill ph-star" style="color: #ffaa00;"></i> Awarded for creative contributions in cultural & organizational events.</li>
+                            <li><i class="ph-fill ph-star" style="color: #ffaa00;"></i> Recognized for volunteering and community service initiatives.</li>
+                            <li><i class="ph-fill ph-star" style="color: #ffaa00;"></i> Successfully led team projects demonstrating leadership & innovation.</li>
+                            <li><i class="ph-fill ph-star" style="color: #ffaa00;"></i> Certificate of Excellence - Football Tournament.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="panel-divider"></div>
+
+        <!-- ==========================================
+             Services Industrial Rack
+             ========================================== -->
+        <section id="services" class="services-rack-section">
+            <h2 class="text-3xl font-extrabold text-center mb-8" style="letter-spacing: 2px;">SERVICE OPERATIONS RACK</h2>
+            
+            <div class="services-rack">
+                
+                <!-- Rack Module 1 -->
+                <div class="rack-module">
+                    <div class="rack-ears ears-left">
+                        <div class="rack-bolt"></div>
+                        <div class="rack-bolt"></div>
+                    </div>
+                    <div class="rack-ears ears-right">
+                        <div class="rack-bolt"></div>
+                        <div class="rack-bolt"></div>
+                    </div>
+                    
+                    <div class="rack-grid">
+                        <div class="rack-graphic">
+                            <i class="ph ph-terminal-window"></i>
+                        </div>
+                        <div>
+                            <h3 class="rack-content-title">Web Development</h3>
+                            <p class="text-slate-300">
+                                Specializing in designing and building fully responsive website layouts, intuitive landing pages, business websites, and tailored portfolios. Fast-loading, robust back-ups, and active IT maintenance.
+                            </p>
+                            <div class="rack-features">
+                                <span class="rack-feature-tag">Responsive Layouts</span>
+                                <span class="rack-feature-tag">Landing Pages</span>
+                                <span class="rack-feature-tag">WordPress Core</span>
+                                <span class="rack-feature-tag">React Templates</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Rack Module 2 -->
+                <div class="rack-module">
+                    <div class="rack-ears ears-left">
+                        <div class="rack-bolt"></div>
+                        <div class="rack-bolt"></div>
+                    </div>
+                    <div class="rack-ears ears-right">
+                        <div class="rack-bolt"></div>
+                        <div class="rack-bolt"></div>
+                    </div>
+                    
+                    <div class="rack-grid">
+                        <div class="rack-graphic">
+                            <i class="ph ph-chart-line-up"></i>
+                        </div>
+                        <div>
+                            <h3 class="rack-content-title">SEO Optimization</h3>
+                            <p class="text-slate-300">
+                                Detailed keyword research, on-page optimization, and full technical SEO sweeps to elevate organic search placement. Comprehensive loading audits and site performance tuning.
+                            </p>
+                            <div class="rack-features">
+                                <span class="rack-feature-tag">Technical SEO</span>
+                                <span class="rack-feature-tag">On-Page Crawling</span>
+                                <span class="rack-feature-tag">Keyword Research</span>
+                                <span class="rack-feature-tag">PageSpeed Audit</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Rack Module 3 -->
+                <div class="rack-module">
+                    <div class="rack-ears ears-left">
+                        <div class="rack-bolt"></div>
+                        <div class="rack-bolt"></div>
+                    </div>
+                    <div class="rack-ears ears-right">
+                        <div class="rack-bolt"></div>
+                        <div class="rack-bolt"></div>
+                    </div>
+                    
+                    <div class="rack-grid">
+                        <div class="rack-graphic">
+                            <i class="ph ph-aperture"></i>
+                        </div>
+                        <div>
+                            <h3 class="rack-content-title">Creative Content Production</h3>
+                            <p class="text-slate-300">
+                                Professional digital branding and media editing. Handling photography, videography editing, graphical banners, Figma mockup flows, and social media scheduling/Meta ad operations.
+                            </p>
+                            <div class="rack-features">
+                                <span class="rack-feature-tag">Figma UX Layout</span>
+                                <span class="rack-feature-tag">Adobe Premiere Pro</span>
+                                <span class="rack-feature-tag">Meta Ads Manager</span>
+                                <span class="rack-feature-tag">Canva Graphics</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <div class="panel-divider"></div>
+
+        <!-- ==========================================
+             Projects Polaroid Gallery
+             ========================================== -->
+        <section id="projects" class="projects-polaroid-section">
+            <h2 class="text-3xl font-extrabold text-center mb-2" style="letter-spacing: 2px;">POLAROID LOG ARCHIVE</h2>
+            <p class="text-center text-slate-400 mb-8 font-sans">Click on any snapshot below to view full details</p>
+            
+            <div class="polaroid-container">
+                <!-- Polaroid 1 -->
+                <article class="polaroid-card" style="--rot-angle: -2deg;" onclick="openLightbox('./assets/project-1.jpg', 'Cellers Land - Modern E-Commerce Platform')">
+                    <div class="polaroid-pin"></div>
+                    <div class="polaroid-img-frame">
+                        <img src="./assets/project-1.jpg" alt="Cellers Land E-commerce Platform mockup on Polaroid" class="polaroid-img" loading="lazy" decoding="async">
+                    </div>
+                    <div class="polaroid-caption">Cellers Land</div>
+                </article>
+
+                <!-- Polaroid 2 -->
+                <article class="polaroid-card" style="--rot-angle: 3deg;" onclick="openLightbox('./assets/project-2.jpg', 'Brand Logo & Typography Package')">
+                    <div class="polaroid-pin"></div>
+                    <div class="polaroid-img-frame">
+                        <img src="./assets/project-2.jpg" alt="Creative Graphic Design mockup on Polaroid" class="polaroid-img" loading="lazy" decoding="async">
+                    </div>
+                    <div class="polaroid-caption">Logo Asset</div>
+                </article>
+
+                <!-- Polaroid 3 -->
+                <article class="polaroid-card" style="--rot-angle: -3deg;" onclick="openLightbox('./assets/project-3.jpg', 'Creative Branding & Mockups')">
+                    <div class="polaroid-pin"></div>
+                    <div class="polaroid-img-frame">
+                        <img src="./assets/project-3.jpg" alt="Digital Branding Asset mockup on Polaroid" class="polaroid-img" loading="lazy" decoding="async">
+                    </div>
+                    <div class="polaroid-caption">Branding Set</div>
+                </article>
+
+                <!-- Polaroid 4 -->
+                <article class="polaroid-card" style="--rot-angle: 1deg;" onclick="openLightbox('./assets/project-4.jpg', 'Responsive Landing Page Concept')">
+                    <div class="polaroid-pin"></div>
+                    <div class="polaroid-img-frame">
+                        <img src="./assets/project-4.jpg" alt="Web Layout Mockup on Polaroid" class="polaroid-img" loading="lazy" decoding="async">
+                    </div>
+                    <div class="polaroid-caption">Web Concept</div>
+                </article>
+            </div>
+        </section>
+
+        <div class="panel-divider"></div>
+
+        <!-- ==========================================
+             Experience Circuit Board traces
+             ========================================== -->
+        <section id="experience" class="experience-circuit-section">
+            <h2 class="text-3xl font-extrabold text-center mb-8" style="letter-spacing: 2px;">WORK EXPERIENCE TIMELINE</h2>
+            
+            <div class="circuit-timeline">
+                
+                <!-- Timeline item 1 -->
+                <div class="timeline-card">
+                    <div class="circuit-node"></div>
+                    <div class="timeline-meta">
+                        <h3 class="font-bold text-lg" style="color: #fff;">Parul University</h3>
+                        <span class="timeline-period">Aug 2024 - Jun 2025</span>
+                    </div>
+                    <h4 class="font-semibold text-sm mb-4" style="color: var(--crt-text);">Digital Content & Website Manager</h4>
+                    <ul class="space-y-2 text-sm text-slate-300" style="list-style-type: square; padding-left: 1.25rem;">
+                        <li>Managed and updated website content, ensuring accuracy and consistency across all pages.</li>
+                        <li>Monitored website performance using analytics tools and implemented UX refinements.</li>
+                        <li>Coordinated with the IT team to troubleshoot code and resolve technical issues.</li>
+                        <li>Maintained regular data backups and basic cybersecurity protocols.</li>
+                    </ul>
+                </div>
+
+                <!-- Timeline item 2 -->
+                <div class="timeline-card">
+                    <div class="circuit-node node-green"></div>
+                    <div class="timeline-meta">
+                        <h3 class="font-bold text-lg" style="color: #fff;">Swaastik Solutions</h3>
+                        <span class="timeline-period">Feb 2026 - May 2026</span>
+                    </div>
+                    <h4 class="font-semibold text-sm mb-4" style="color: var(--crt-text);">Front-End Dev & Social Media Support Intern</h4>
+                    <ul class="space-y-2 text-sm text-slate-300" style="list-style-type: square; padding-left: 1.25rem;">
+                        <li>Assisted in designing and developing responsive website layouts using HTML, CSS, JavaScript, and React.</li>
+                        <li>Designed UI/UX mockups in Figma and creative assets inside Canva.</li>
+                        <li>Supported Meta Ads campaign setups, SEO optimization, and analytics reporting.</li>
+                        <li>Provided active social media support and content calendars.</li>
+                    </ul>
+                </div>
+
+            </div>
+        </section>
+
+        <div class="panel-divider"></div>
+
+        <!-- ==========================================
+             Contact Typewriter Memo
+             ========================================== -->
+        <section id="contact" class="contact-typewriter-section">
+            <h2 class="text-3xl font-extrabold text-center mb-8" style="letter-spacing: 2px;">SECURE COMM-LINK TERMINAL</h2>
+            
+            <div id="sec-contact-target" style="padding-top: 10px;">
+                <div class="typewriter-mechanism">
+                    <div class="typewriter-slot"></div>
+                    <div class="typewriter-bracket bracket-left"></div>
+                    <div class="typewriter-bracket bracket-right"></div>
+                </div>
+
+                <div class="paper-sheet-container">
+                    <div class="paper-sheet" id="contact-paper">
+                        <div class="paper-memo-header">ENCRYPTED MEMO // GUEST OPERATOR</div>
+                        
+                        <form class="typewriter-form" id="contactForm">
+                            <div class="typewriter-group">
+                                <label for="form-name">Operator Alias (Name)</label>
+                                <input type="text" id="form-name" name="name" class="typewriter-input" placeholder="e.g. Your Name" required>
+                            </div>
+                            <div class="typewriter-group">
+                                <label for="form-email">Return Address (Email)</label>
+                                <input type="email" id="form-email" name="email" class="typewriter-input" placeholder="e.g. jane@network.com" required>
+                            </div>
+                            <div class="typewriter-group">
+                                <label for="form-subject">Transmission Header (Subject)</label>
+                                <input type="text" id="form-subject" name="subject" class="typewriter-input" placeholder="e.g. Web Development Request" required>
+                            </div>
+                            <div class="typewriter-group">
+                                <label for="form-message">Data Payload (Message Body)</label>
+                                <textarea id="form-message" name="message" rows="5" class="typewriter-input" placeholder="Input encrypted payload here..." required></textarea>
+                            </div>
+                            
+                            <div style="margin-top: 1.5rem;">
+                                <button type="submit" class="push-button btn-blue w-full" style="width: 100%;" id="submit-btn" aria-label="Submit contact memo">TRANSMIT SECURE PAYLOAD</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             Console Footer
+             ========================================== -->
+        <footer class="console-footer">
+            <p>DESIGNED & ENGINEERED BY MUKUL VYAS &copy; 2026 // ALL SYSTEM OPERATIONS FUNCTIONAL // <span>READY.</span></p>
+        </footer>
+
+    </div>
+
+    <!-- ==========================================
+         Lightbox Dialog Overlay
+         ========================================== -->
+    <div class="lightbox" id="gallery-lightbox">
+        <button class="lightbox-close" id="lightbox-close-btn" onclick="closeLightbox()" aria-label="Close Lightbox">&times;</button>
+        <div class="lightbox-frame">
+            <img src="" alt="Enlarged gallery thumbnail in Polaroid card" class="lightbox-img" id="lightbox-image" loading="lazy" decoding="async">
+            <div class="lightbox-caption" id="lightbox-caption">Caption Text</div>
+        </div>
+    </div>
+
+    <!-- Main JavaScript Logic -->
+    <script src="./js/main.js"></script>
+</body>
+</html>

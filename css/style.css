@@ -1,0 +1,1800 @@
+/* ==========================================================================
+   Global Variables & Skeuomorphic Design Tokens
+   ========================================================================== */
+:root {
+    /* Metal Panel Theme Colors */
+    --panel-bg: #1e212b;
+    --panel-dark: #12141a;
+    --panel-light: #2d313f;
+    --border-highlight: rgba(255, 255, 255, 0.08);
+    --border-shadow: rgba(0, 0, 0, 0.6);
+
+    /* Amber CRT Colors */
+    --crt-bg: #1a0f00;
+    --crt-glow: #ff9d00;
+    --crt-glow-dim: #7a4b00;
+    --crt-text: #ffb000;
+
+    /* Green CRT Colors (Alternate for special indicators) */
+    --crt-green: #33ff33;
+    --crt-green-glow: rgba(51, 255, 51, 0.5);
+
+    /* Button/LED Accent Colors */
+    --btn-red: #d13030;
+    --btn-red-shadow: #7a1616;
+    --btn-red-highlight: #ff6e6e;
+
+    --btn-blue: #2563eb;
+    --btn-blue-shadow: #1e3a8a;
+    --btn-blue-highlight: #60a5fa;
+
+    --btn-gray: #4b5563;
+    --btn-gray-shadow: #1f2937;
+    --btn-gray-highlight: #9ca3af;
+
+    /* Typography */
+    --font-label: 'Outfit', sans-serif;
+    --font-screen: 'Share Tech Mono', 'Courier New', monospace;
+    --font-handwritten: 'Caveat', cursive;
+
+    /* Transitions */
+    --transition-click: all 0.05s ease;
+    --transition-normal: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* ==========================================================================
+   Reset & Base Styles
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    background-color: #0f1015;
+    font-family: var(--font-label);
+    color: #e2e8f0;
+    overflow-x: hidden;
+}
+
+body {
+    min-height: 100vh;
+    padding: 2rem 1rem;
+    background-color: #0f1015;
+    background-image: 
+        radial-gradient(circle at 20% 30%, rgba(25, 27, 36, 0.4) 0%, transparent 60%),
+        radial-gradient(circle at 80% 70%, rgba(15, 16, 21, 0.8) 0%, transparent 60%);
+}
+
+/* Scrollbar Customization */
+::-webkit-scrollbar {
+    width: 14px;
+    background: var(--panel-dark);
+    border-left: 2px solid #000;
+}
+::-webkit-scrollbar-thumb {
+    background: var(--panel-bg);
+    border: 3px solid var(--panel-dark);
+    border-radius: 8px;
+    box-shadow: 
+        inset 1px 1px 0 rgba(255,255,255,0.1),
+        1px 1px 2px rgba(0,0,0,0.5);
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--panel-light);
+}
+
+/* ==========================================================================
+   Physical Frame & Outer Console Structure
+   ========================================================================== */
+.console-container {
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+    background-color: var(--panel-bg);
+    border-radius: 24px;
+    padding: 2rem;
+    position: relative;
+    box-shadow: 
+        inset 2px 2px 0 rgba(255,255,255,0.12),
+        inset -2px -2px 0 rgba(0,0,0,0.5),
+        0 15px 40px rgba(0,0,0,0.85),
+        0 30px 100px rgba(0,0,0,0.5);
+    border: 6px solid #0c0d12;
+    background-image: 
+        radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.05) 0%, transparent 70%),
+        linear-gradient(to right, rgba(0,0,0,0.15) 0%, transparent 5%, transparent 95%, rgba(0,0,0,0.15) 100%);
+}
+
+/* Screws holding the metal dashboard panel */
+.screw {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    background: radial-gradient(circle at 35% 35%, #555, #222);
+    border-radius: 50%;
+    box-shadow: 
+        inset 1px 1px 0 rgba(255,255,255,0.15),
+        1px 1px 2px rgba(0,0,0,0.8);
+    border: 1px solid #111;
+}
+.screw::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 10%;
+    right: 10%;
+    height: 2px;
+    background: #0a0a0a;
+    transform: translateY(-50%) rotate(45deg);
+    box-shadow: 0 1px 0 rgba(255,255,255,0.1);
+}
+.screw-tl { top: 12px; left: 12px; }
+.screw-tr { top: 12px; right: 12px; }
+.screw-bl { bottom: 12px; left: 12px; }
+.screw-br { bottom: 12px; right: 12px; }
+
+/* Inset panel dividers */
+.panel-divider {
+    height: 4px;
+    background-color: var(--panel-dark);
+    border-bottom: 1px solid var(--border-highlight);
+    border-top: 1px solid #000;
+    margin: 2rem 0;
+    border-radius: 2px;
+}
+
+/* ==========================================================================
+   Header & Brand Plate
+   ========================================================================== */
+.console-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 1.5rem;
+    border-bottom: 3px double rgba(255, 255, 255, 0.15);
+    margin-bottom: 2rem;
+}
+
+.brand-plate {
+    background: linear-gradient(135deg, #111, #222);
+    padding: 0.5rem 1.5rem;
+    border: 2px solid #0a0a0a;
+    border-radius: 6px;
+    box-shadow: 
+        inset 1px 1px 1px rgba(255,255,255,0.05),
+        1px 1px 3px rgba(0,0,0,0.6);
+    text-align: center;
+}
+
+.brand-logo {
+    font-size: 1.5rem;
+    font-weight: 900;
+    letter-spacing: 3px;
+    color: #e2e8f0;
+    text-shadow: 1px 1px 0 #000, 0 0 10px rgba(255, 255, 255, 0.2);
+}
+.brand-logo span {
+    color: var(--crt-glow);
+}
+
+.model-number {
+    font-family: var(--font-screen);
+    font-size: 0.75rem;
+    color: #64748b;
+    letter-spacing: 1px;
+    margin-top: 2px;
+}
+
+/* System indicators */
+.system-status {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.status-indicator {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #94a3b8;
+    letter-spacing: 1px;
+}
+
+/* ==========================================================================
+   LED Light Indicator Skeuomorphism
+   ========================================================================== */
+.led-light {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    position: relative;
+    box-shadow: 
+        0 1px 1px rgba(255,255,255,0.1),
+        inset 0 1px 1px rgba(0,0,0,0.8),
+        0 0 2px rgba(0,0,0,0.8);
+    border: 2px solid #0f1015;
+}
+
+/* Red LED */
+.led-red {
+    background: radial-gradient(circle at 35% 35%, #ff8888, #aa0000 60%, #440000 100%);
+}
+.led-red.active {
+    background: radial-gradient(circle at 35% 35%, #ffffff, #ff3333 50%, #990000 100%);
+    box-shadow: 0 0 10px #ff3333, inset 0 1px 1px rgba(255,255,255,0.5);
+}
+
+/* Green LED */
+.led-green {
+    background: radial-gradient(circle at 35% 35%, #88ff88, #00aa00 60%, #004400 100%);
+}
+.led-green.active {
+    background: radial-gradient(circle at 35% 35%, #ffffff, #33ff33 50%, #009900 100%);
+    box-shadow: 0 0 10px #33ff33, inset 0 1px 1px rgba(255,255,255,0.5);
+}
+
+/* Amber/Orange LED */
+.led-amber {
+    background: radial-gradient(circle at 35% 35%, #ffdd88, #aa6600 60%, #442200 100%);
+}
+.led-amber.active {
+    background: radial-gradient(circle at 35% 35%, #ffffff, #ffaa00 50%, #aa5500 100%);
+    box-shadow: 0 0 10px #ffaa00, inset 0 1px 1px rgba(255,255,255,0.5);
+}
+.led-amber.blinking {
+    animation: led-blink 1.2s infinite steps(1);
+}
+
+@keyframes led-blink {
+    0%, 100% {
+        background: radial-gradient(circle at 35% 35%, #ffffff, #ffaa00 50%, #aa5500 100%);
+        box-shadow: 0 0 10px #ffaa00, inset 0 1px 1px rgba(255,255,255,0.5);
+    }
+    50% {
+        background: radial-gradient(circle at 35% 35%, #ffdd88, #aa6600 60%, #442200 100%);
+        box-shadow: 0 0 2px rgba(0,0,0,0.8);
+    }
+}
+
+/* ==========================================================================
+   Central CRT Monitor Screen
+   ========================================================================== */
+.monitor-bezel {
+    background: linear-gradient(135deg, #161822, #0d0e14);
+    border: 12px solid #08090d;
+    border-radius: 20px;
+    padding: 12px;
+    position: relative;
+    box-shadow: 
+        inset 3px 3px 5px rgba(255,255,255,0.05),
+        inset -3px -3px 5px rgba(0,0,0,0.8),
+        3px 5px 12px rgba(0,0,0,0.9);
+    margin-bottom: 2rem;
+    overflow: hidden;
+}
+
+/* The curved CRT glass display */
+.crt-screen-container {
+    background-color: var(--crt-bg);
+    border-radius: 10px;
+    position: relative;
+    overflow: hidden;
+    height: 520px;
+    border: 3px solid #000;
+    box-shadow: inset 0 0 40px rgba(0, 0, 0, 1);
+    transition: background-color 0.8s ease;
+}
+
+/* Inner Glass Shadow overlay for curve depth */
+.crt-screen-container::before {
+    content: ' ';
+    display: block;
+    position: absolute;
+    top: 0; left: 0; bottom: 0; right: 0;
+    background: radial-gradient(circle at center, transparent 40%, rgba(0,0,0,0.5) 90%, rgba(0,0,0,0.8) 100%);
+    z-index: 5;
+    pointer-events: none;
+}
+
+/* Dynamic Scanlines Overlay */
+.crt-screen-container::after {
+    content: ' ';
+    display: block;
+    position: absolute;
+    top: 0; left: 0; bottom: 0; right: 0;
+    background-image: 
+        linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.3) 50%),
+        linear-gradient(90deg, rgba(255, 0, 0, 0.05), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.05));
+    background-size: 100% 4px, 6px 100%;
+    z-index: 6;
+    pointer-events: none;
+        animation: scanline-jitter 6s infinite;
+    }
+
+    @keyframes scanline-jitter {
+        0%, 14%, 16%, 100% { background-position: 0 0, 0 0; }
+        15% { background-position: 0 4px, 0 0; }
+        15.5% { background-position: 0 -2px, 0 0; }
+        50%, 51.5%, 53%, 100% { background-position: 0 0, 0 0; }
+        52% { background-position: 0 2px, 0 0; }
+}
+
+.crt-screen {
+    width: 100%;
+    height: 100%;
+    padding: 1.5rem;
+    overflow-y: auto;
+    font-family: var(--font-screen);
+    color: var(--crt-text);
+    text-shadow: 0 0 6px rgba(255, 176, 0, 0.65);
+    scrollbar-width: none; /* Hide scrollbar for CRT feel */
+    position: relative;
+}
+.crt-screen::-webkit-scrollbar {
+    display: none; /* Webkit browser scrollbar hiding */
+}
+
+/* CRT Screen turned off state */
+.crt-screen-container.power-off {
+    background-color: #050505;
+}
+.crt-screen-container.power-off .crt-screen {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Screen off animation trigger */
+.crt-screen-container.power-off-animating {
+    animation: crt-shutdown 0.4s cubic-bezier(0.19, 1, 0.22, 1) forwards;
+}
+
+@keyframes crt-shutdown {
+    0% {
+        transform: scaleY(1) scaleX(1);
+        filter: brightness(2);
+    }
+    40% {
+        transform: scaleY(0.01) scaleX(1);
+    }
+    80% {
+        transform: scaleY(0.01) scaleX(0.02);
+        background: #fff;
+    }
+    100% {
+        transform: scaleY(0) scaleX(0);
+        opacity: 0;
+    }
+}
+
+/* phosphor burn-in flicker */
+.crt-flicker {
+    animation: crt-flicker-anim 0.15s infinite;
+    will-change: opacity;
+}
+@keyframes crt-flicker-anim {
+    0% { opacity: 0.99; }
+    50% { opacity: 0.96; }
+    100% { opacity: 0.99; }
+}
+
+/* Curved CRT edge distortion */
+.crt-warp {
+    width: 100%;
+    height: 100%;
+    position: relative;
+        animation: crt-distortion 6s infinite;
+        will-change: transform, filter;
+    }
+
+    /* Rolling V-Sync Tracking Bar */
+    .crt-warp::after {
+        content: '';
+        display: block;
+        position: absolute;
+        top: 0; left: 0; right: 0;
+        height: 15%;
+        background: linear-gradient(
+            to bottom,
+            rgba(255, 255, 255, 0) 0%,
+            rgba(255, 255, 255, 0.04) 50%,
+            rgba(255, 255, 255, 0) 100%
+        );
+        z-index: 7;
+        pointer-events: none;
+        animation: crt-refresh-roll 5s linear infinite;
+        will-change: transform;
+    }
+
+    @keyframes crt-distortion {
+        0%, 14%, 16%, 100% { transform: skewX(0deg) scaleY(1); filter: blur(0px); }
+        15% { transform: skewX(-1.5deg) scaleY(1.02); filter: blur(1.5px); }
+        15.5% { transform: skewX(1deg) scaleY(0.98); filter: blur(0.5px); }
+        
+        50%, 51.5%, 53%, 100% { transform: skewX(0deg) scaleY(1); filter: blur(0px); }
+        52% { transform: skewX(0.5deg) scaleY(1.01); filter: blur(1px); }
+    }
+
+    @keyframes crt-refresh-roll {
+        0% { transform: translateY(-100%); }
+        /* Falls past the 520px height to create a natural delay between sweeps */
+        100% { transform: translateY(800px); }
+}
+
+/* ==========================================================================
+   CRT Content Layouts & Styling
+   ========================================================================== */
+.crt-content {
+    display: none; /* Toggle via JS */
+    animation: scan-fade-in 0.3s ease-out;
+}
+.crt-content.active {
+    display: block;
+}
+
+@keyframes scan-fade-in {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.crt-title {
+    font-size: 2rem;
+    font-weight: 800;
+    margin-bottom: 1.5rem;
+    text-transform: uppercase;
+    border-bottom: 1px dashed var(--crt-text);
+    padding-bottom: 0.5rem;
+    letter-spacing: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.crt-title::after {
+    content: '[SEC_INIT]';
+    font-size: 0.75rem;
+    color: var(--crt-glow-dim);
+}
+
+.crt-p {
+    font-size: 1rem;
+    line-height: 1.6;
+    margin-bottom: 1rem;
+    letter-spacing: 0.5px;
+}
+
+.crt-highlight {
+    color: #fff;
+    text-shadow: 0 0 10px rgba(255,255,255,0.8);
+    background-color: var(--crt-glow-dim);
+    padding: 0 4px;
+}
+
+/* Monochromatic links inside CRT */
+.crt-link {
+    color: var(--crt-text);
+    text-decoration: underline;
+    cursor: pointer;
+}
+.crt-link:hover {
+    color: #fff;
+    text-shadow: 0 0 10px rgba(255,255,255,0.9);
+}
+
+/* Typing cursor */
+.crt-cursor {
+    display: inline-block;
+    width: 8px;
+    height: 16px;
+    background-color: var(--crt-text);
+    margin-left: 4px;
+    vertical-align: middle;
+    animation: crt-blink-cursor 0.8s steps(2, start) infinite;
+    box-shadow: 0 0 4px var(--crt-text);
+}
+@keyframes crt-blink-cursor {
+    to { visibility: hidden; }
+}
+
+/* CRT CLI Command Line & Matrix Canvas */
+.crt-screen {
+    display: flex !important;
+    flex-direction: column;
+    overflow: hidden !important;
+    padding: 1.25rem 1.25rem 0.5rem 1.25rem;
+}
+
+.crt-history {
+    flex: 1;
+    overflow-y: auto;
+    scrollbar-width: none;
+    padding-bottom: 0.5rem;
+}
+.crt-history::-webkit-scrollbar {
+    display: none;
+}
+
+.crt-cli-line {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    border-top: 1px dashed rgba(255, 176, 0, 0.2);
+    padding-top: 0.5rem;
+    flex-shrink: 0;
+    margin-top: 0.25rem;
+}
+
+.crt-prompt {
+    color: var(--crt-text);
+    font-weight: bold;
+    text-shadow: 0 0 6px var(--crt-text);
+    white-space: nowrap;
+}
+
+#crt-terminal-input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #fff;
+    font-family: var(--font-screen);
+    font-size: 1rem;
+    text-shadow: 0 0 6px rgba(255, 255, 255, 0.8);
+    caret-color: var(--crt-text);
+}
+
+#matrix-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    background-color: transparent;
+}
+
+#matrix-canvas.active {
+    opacity: 0.35;
+}
+
+/* ==========================================================================
+   BSOD (Blue Screen of Death) 404 Theme
+   ========================================================================== */
+.theme-bsod {
+    --crt-bg: #0000aa;
+    --crt-text: #ffffff;
+}
+.theme-bsod .crt-screen {
+    text-shadow: 0 0 2px rgba(255, 255, 255, 0.4);
+}
+.bsod-header {
+    background-color: var(--crt-text);
+    color: var(--crt-bg);
+    display: inline-block;
+    padding: 4px 12px;
+    font-weight: bold;
+    font-size: 1.2rem;
+    letter-spacing: 1px;
+}
+
+/* ==========================================================================
+   Control Panel & Skeuomorphic Inputs (Knobs, Levers, Keys)
+   ========================================================================== */
+.control-dashboard {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+}
+
+@media (min-width: 900px) {
+    .control-dashboard {
+        grid-template-columns: 2fr 1fr;
+    }
+}
+
+/* Panel Bevel wrapper */
+.beveled-panel {
+    background-color: var(--panel-bg);
+    border-radius: 12px;
+    padding: 1.5rem;
+    border: 1px solid var(--panel-light);
+    box-shadow: 
+        inset 1px 1px 0 rgba(255,255,255,0.08),
+        inset -1px -1px 0 rgba(0,0,0,0.4),
+        1px 2px 4px rgba(0,0,0,0.5);
+    position: relative;
+}
+
+.beveled-panel-title {
+    font-size: 0.8rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #64748b;
+    margin-bottom: 1.25rem;
+    border-bottom: 1px solid var(--panel-dark);
+    padding-bottom: 0.5rem;
+    box-shadow: 0 1px 0 var(--border-highlight);
+}
+
+/* 3D Push Button Navigation Keyboard Grid */
+.button-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+}
+
+/* Skeuomorphic Keyboard/Push Button Style */
+.push-button {
+    font-family: var(--font-label);
+    font-weight: 700;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #e2e8f0;
+    background-color: var(--btn-gray);
+    border: 1px solid #111;
+    border-radius: 8px;
+    padding: 1rem 0.5rem;
+    cursor: pointer;
+    position: relative;
+    outline: none;
+    text-align: center;
+    transition: var(--transition-click);
+    
+    /* 3D shadow depth */
+    box-shadow: 
+        inset 1px 1px 0 var(--btn-gray-highlight),
+        0 1px 0 #111,
+        0 6px 0 var(--btn-gray-shadow),
+        0 8px 10px rgba(0, 0, 0, 0.6);
+    transform: translateY(-4px);
+    will-change: transform, box-shadow, background-color;
+}
+.push-button:hover {
+    background-color: #555e6c;
+}
+
+/* Active clicked state - depresses button */
+.push-button:active,
+.push-button.active {
+    transform: translateY(1px);
+    box-shadow: 
+        inset 1px 2px 3px rgba(0, 0, 0, 0.8),
+        0 1px 0 var(--btn-gray-highlight),
+        0 1px 0 rgba(0,0,0,0.6);
+    background-color: #374151;
+}
+
+/* Key indicators inside buttons */
+.push-button::before {
+    content: '';
+    position: absolute;
+    top: 6px;
+    right: 8px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: radial-gradient(circle at center, #666, #222);
+    box-shadow: inset 0 1px 1px rgba(0,0,0,0.8);
+}
+.push-button.active::before {
+    background: radial-gradient(circle at center, #ffdd88, #ffaa00 60%);
+    box-shadow: 0 0 6px #ffaa00, inset 0 1px 1px rgba(255,255,255,0.4);
+}
+
+/* Color Accent Buttons */
+.push-button.btn-blue {
+    background-color: var(--btn-blue);
+    box-shadow: 
+        inset 1px 1px 0 var(--btn-blue-highlight),
+        0 1px 0 #111,
+        0 6px 0 var(--btn-blue-shadow),
+        0 8px 10px rgba(0, 0, 0, 0.6);
+}
+.push-button.btn-blue:hover {
+    background-color: #3b82f6;
+}
+.push-button.btn-blue:active,
+.push-button.btn-blue.active {
+    background-color: #1d4ed8;
+    box-shadow: 
+        inset 1px 2px 3px rgba(0, 0, 0, 0.8),
+        0 1px 0 var(--btn-blue-highlight),
+        0 1px 0 rgba(0,0,0,0.6);
+}
+
+.push-button.btn-red {
+    background-color: var(--btn-red);
+    box-shadow: 
+        inset 1px 1px 0 var(--btn-red-highlight),
+        0 1px 0 #111,
+        0 6px 0 var(--btn-red-shadow),
+        0 8px 10px rgba(0, 0, 0, 0.6);
+}
+.push-button.btn-red:hover {
+    background-color: #e11d48;
+}
+.push-button.btn-red:active,
+.push-button.btn-red.active {
+    background-color: #be123c;
+    box-shadow: 
+        inset 1px 2px 3px rgba(0, 0, 0, 0.8),
+        0 1px 0 var(--btn-red-highlight),
+        0 1px 0 rgba(0,0,0,0.6);
+}
+
+/* ==========================================================================
+   Tactile Metal Toggle Switch (Lever Switch)
+   ========================================================================== */
+.switch-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.switch-label {
+    font-size: 0.7rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #94a3b8;
+}
+
+.toggle-switch-wrapper {
+    position: relative;
+    width: 32px;
+    height: 60px;
+    background: #0f1015;
+    border-radius: 6px;
+    padding: 2px;
+    box-shadow: 
+        inset 1px 1px 2px rgba(0,0,0,0.8),
+        1px 1px 1px rgba(255,255,255,0.05);
+    border: 1px solid #222;
+}
+
+.toggle-switch-wrapper input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+    position: absolute;
+}
+
+/* The actual physical metal lever */
+.lever {
+    position: absolute;
+    cursor: pointer;
+    top: 4px;
+    left: 4px;
+    right: 4px;
+    bottom: 4px;
+    background: #1e1e24;
+    border-radius: 4px;
+    transition: var(--transition-normal);
+}
+
+/* Lever pivot cap */
+.lever::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #777, #333);
+    box-shadow: 
+        inset 1px 1px 1px rgba(255,255,255,0.3),
+        0 2px 4px rgba(0,0,0,0.6);
+    z-index: 2;
+}
+
+/* Metal Lever stick */
+.lever::after {
+    content: '';
+    position: absolute;
+    top: 6px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 8px;
+    height: 24px;
+    background: linear-gradient(to right, #ccc, #aaa, #777);
+    border-radius: 4px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.5);
+    transition: var(--transition-normal);
+    transform-origin: center bottom;
+}
+
+/* Lever flicked down (checked/ON state) */
+.toggle-switch-wrapper input:checked + .lever::after {
+    height: 24px;
+    top: 22px;
+    background: linear-gradient(to right, #aaa, #888, #555);
+    box-shadow: 0 -4px 6px rgba(0,0,0,0.5);
+}
+
+.switches-row {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    padding: 1rem 0;
+    background-color: var(--panel-dark);
+    border-radius: 8px;
+    box-shadow: inset 1px 1px 3px rgba(0,0,0,0.8);
+    border: 1px solid rgba(255,255,255,0.02);
+}
+
+/* ==========================================================================
+   Analog Dial Gauges
+   ========================================================================== */
+.gauges-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.rotary-gauge-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.rotary-gauge {
+    width: 110px;
+    height: 110px;
+    background: radial-gradient(circle at center, #f8fafc 0%, #cbd5e1 80%, #94a3b8 100%);
+    border-radius: 50%;
+    border: 6px solid #111;
+    box-shadow: 
+        inset 2px 2px 4px rgba(0,0,0,0.6),
+        inset -2px -2px 4px rgba(255,255,255,0.8),
+        3px 5px 8px rgba(0,0,0,0.6);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Ticks around the dial */
+.gauge-face {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+.gauge-tick {
+    position: absolute;
+    width: 2px;
+    height: 8px;
+    background-color: #334155;
+    left: 50%;
+    transform-origin: bottom center;
+    margin-left: -1px;
+}
+.tick-0   { transform: rotate(-120deg); height: 10px; background-color: #ef4444; }
+.tick-25  { transform: rotate(-60deg); }
+.tick-50  { transform: rotate(0deg); height: 10px; }
+.tick-75  { transform: rotate(60deg); }
+.tick-100 { transform: rotate(120deg); height: 10px; background-color: #22c55e; }
+
+/* The physical dial needle */
+.gauge-needle {
+    position: absolute;
+    width: 3px;
+    height: 48px;
+    background-color: #dc2626;
+    bottom: 50%;
+    left: 50%;
+    transform-origin: bottom center;
+    margin-left: -1.5px;
+    /* Resting angle is -120deg */
+    transform: rotate(-120deg);
+    transition: transform 1.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+    z-index: 2;
+    box-shadow: 1px 1px 2px rgba(0,0,0,0.4);
+}
+
+/* Center cap of needle pivot */
+.gauge-cap {
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    background: radial-gradient(circle at 35% 35%, #64748b, #1e293b);
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow: 1px 2px 3px rgba(0,0,0,0.6);
+    z-index: 3;
+    border: 1px solid #0f172a;
+}
+
+.gauge-value {
+    position: absolute;
+    bottom: 12px;
+    width: 100%;
+    text-align: center;
+    font-family: var(--font-screen);
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #0f172a;
+    letter-spacing: -0.5px;
+}
+
+.gauge-label {
+    font-size: 0.75rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #cbd5e1;
+    text-align: center;
+}
+
+/* ==========================================================================
+   Folder Tabs & Manila folders (About Section)
+   ========================================================================== */
+.folder-tabs {
+    display: flex;
+    gap: 4px;
+    margin-bottom: -1px;
+    position: relative;
+    z-index: 2;
+}
+
+.folder-tab {
+    background: #4b5563;
+    border: 1px solid #111;
+    border-bottom: none;
+    padding: 0.5rem 1.25rem;
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
+    font-size: 0.8rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #9ca3af;
+    cursor: pointer;
+    position: relative;
+    box-shadow: 
+        inset 1px 1px 0 rgba(255,255,255,0.1),
+        0 -2px 5px rgba(0,0,0,0.15);
+    transform: translateY(2px);
+    transition: var(--transition-normal);
+}
+.folder-tab:hover {
+    background: #6b7280;
+    color: #e5e7eb;
+}
+.folder-tab.active {
+    background: var(--panel-bg);
+    color: #fff;
+    border-bottom: 2px solid var(--panel-bg);
+    transform: translateY(0);
+    z-index: 3;
+    box-shadow: 
+        inset 1px 1px 0 rgba(255,255,255,0.15),
+        0 -3px 6px rgba(0,0,0,0.3);
+}
+
+.folder-content {
+    background-color: var(--panel-bg);
+    border-radius: 0 12px 12px 12px;
+    padding: 1.5rem;
+    border: 1px solid var(--panel-light);
+    box-shadow: 
+        inset 1px 1px 0 rgba(255,255,255,0.08),
+        inset -1px -1px 0 rgba(0,0,0,0.4),
+        1px 2px 4px rgba(0,0,0,0.5);
+    min-height: 250px;
+}
+
+.tab-pane {
+    display: none;
+}
+.tab-pane.active {
+    display: block;
+    animation: scan-fade-in 0.3s ease-out;
+}
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 1rem;
+}
+
+.skill-tag {
+    background-color: var(--panel-dark);
+    border: 1px solid rgba(255,255,255,0.05);
+    border-radius: 6px;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.8rem;
+    font-family: var(--font-screen);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    box-shadow: 
+        inset 1px 1px 1px rgba(0,0,0,0.5),
+        1px 1px 1px rgba(255,255,255,0.05);
+    color: var(--crt-text);
+}
+
+/* ==========================================================================
+   Polaroid Gallery Showcase (Projects)
+   ========================================================================== */
+.polaroid-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 2.5rem;
+    padding: 1.5rem 0;
+}
+
+.polaroid-card {
+    background-color: #faf9f6;
+    padding: 15px 15px 40px 15px;
+    border-radius: 2px;
+    box-shadow: 
+        0 10px 25px rgba(0,0,0,0.7),
+        0 2px 5px rgba(0,0,0,0.5),
+        inset 0 0 40px rgba(0,0,0,0.05);
+    width: 280px;
+    cursor: pointer;
+    transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+    transform: rotate(var(--rot-angle, -3deg));
+    position: relative;
+    border: 1px solid #ddd;
+    will-change: transform, box-shadow;
+}
+.polaroid-card:hover {
+    transform: scale(1.05) translateY(-10px) rotate(0deg) !important;
+    z-index: 10;
+    box-shadow: 
+        0 20px 35px rgba(0,0,0,0.8),
+        0 4px 10px rgba(0,0,0,0.6);
+}
+
+.polaroid-img-frame {
+    background-color: #0f1015;
+    border: 1px solid #ccc;
+    width: 100%;
+    height: 200px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: inset 0 0 10px rgba(0,0,0,0.8);
+}
+
+.polaroid-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: sepia(0.2) contrast(1.1) brightness(0.95);
+    transition: filter 0.3s ease;
+}
+.polaroid-card:hover .polaroid-img {
+    filter: none;
+}
+
+.polaroid-caption {
+    margin-top: 15px;
+    font-family: var(--font-handwritten);
+    color: #1e293b;
+    font-size: 1.6rem;
+    font-weight: 700;
+    text-align: center;
+    line-height: 1.2;
+    letter-spacing: -0.5px;
+}
+
+.polaroid-pin {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 14px;
+    height: 14px;
+    background: radial-gradient(circle at 35% 35%, #ef4444, #991b1b);
+    border-radius: 50%;
+    box-shadow: 
+        0 2px 4px rgba(0,0,0,0.5),
+        0 8px 12px rgba(0,0,0,0.3);
+    z-index: 5;
+}
+.polaroid-pin::after {
+    content: '';
+    position: absolute;
+    width: 2px;
+    height: 8px;
+    background: rgba(255,255,255,0.4);
+    top: 2px;
+    left: 4px;
+    border-radius: 1px;
+}
+
+/* ==========================================================================
+   Typewriter Printout (Contact Memo Paper)
+   ========================================================================== */
+.typewriter-mechanism {
+    background: linear-gradient(to bottom, #111 0%, #333 40%, #111 100%);
+    height: 40px;
+    border: 3px solid #000;
+    border-radius: 6px;
+    box-shadow: 
+        inset 1px 1px 1px rgba(255,255,255,0.2),
+        1px 2px 4px rgba(0,0,0,0.8);
+    position: relative;
+    z-index: 10;
+    margin-bottom: -15px;
+}
+
+.typewriter-slot {
+    background-color: #000;
+    height: 6px;
+    margin: 14px 20px 0 20px;
+    border-radius: 2px;
+    box-shadow: 
+        inset 0 1px 2px rgba(255,255,255,0.1),
+        0 1px 0 rgba(255,255,255,0.05);
+}
+
+.paper-sheet-container {
+    overflow: hidden;
+    padding-top: 10px;
+}
+
+.paper-sheet {
+    background: #fffae8;
+    background-image: 
+        linear-gradient(rgba(0,0,0,0) 95%, #cbd5e1 95%),
+        linear-gradient(90deg, rgba(239, 68, 68, 0.15) 0px, rgba(239, 68, 68, 0.15) 1px, transparent 1px);
+    background-size: 100% 24px, 100% 100%;
+    background-position: 0 0, 40px 0;
+    color: #1e293b;
+    padding: 2.5rem;
+    padding-left: 4.5rem;
+    box-shadow: 
+        0 10px 20px rgba(0,0,0,0.6),
+        inset 0 0 40px rgba(0,0,0,0.05);
+    border: 1px solid #d1c7a7;
+    border-top: none;
+    border-radius: 0 0 8px 8px;
+    min-height: 400px;
+    transform: translateY(0);
+    transition: transform 1.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+    position: relative;
+    z-index: 5;
+}
+
+/* Sheet metal bracket clips on typewriter */
+.typewriter-bracket {
+    position: absolute;
+    width: 24px;
+    height: 12px;
+    background: linear-gradient(to bottom, #777, #444);
+    border: 1px solid #111;
+    border-radius: 3px;
+    bottom: -6px;
+    z-index: 12;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.5);
+}
+.bracket-left { left: 40px; }
+.bracket-right { right: 40px; }
+
+/* Hand written notes/labels inside the paper */
+.paper-memo-header {
+    font-family: var(--font-handwritten);
+    font-size: 2rem;
+    font-weight: 700;
+    color: #475569;
+    border-bottom: 2px dashed #94a3b8;
+    padding-bottom: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.typewriter-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+}
+
+.typewriter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.typewriter-group label {
+    font-size: 0.8rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #64748b;
+}
+
+.typewriter-input {
+    font-family: var(--font-screen);
+    font-size: 0.95rem;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid #94a3b8;
+    padding: 0.35rem 0.2rem;
+    outline: none;
+    color: #0f172a;
+    transition: border-color 0.3s ease;
+}
+.typewriter-input:focus {
+    border-bottom: 2px solid #ef4444;
+}
+
+textarea.typewriter-input {
+    line-height: 24px;
+    resize: none;
+}
+
+.paper-sheet.fed-out {
+    transform: translateY(-100%);
+    opacity: 0.2;
+}
+
+/* ==========================================================================
+   Services Grid & Industrial Rack Modules
+   ========================================================================== */
+.services-rack {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.rack-module {
+    background-color: var(--panel-dark);
+    border: 3px solid #111;
+    border-radius: 8px;
+    padding: 1.5rem;
+    position: relative;
+    box-shadow: 
+        inset 1px 1px 0 rgba(255,255,255,0.05),
+        0 4px 8px rgba(0,0,0,0.5);
+    background-image: 
+        linear-gradient(rgba(255, 255, 255, 0.02) 0%, transparent 10%, transparent 90%, rgba(0, 0, 0, 0.2) 100%);
+}
+
+.rack-ears {
+    position: absolute;
+    top: 0; bottom: 0;
+    width: 25px;
+    background-color: #1a1c24;
+    border: 1px solid #111;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    align-items: center;
+}
+.ears-left { left: -25px; border-radius: 6px 0 0 6px; border-right: none; }
+.ears-right { right: -25px; border-radius: 0 6px 6px 0; border-left: none; }
+
+.rack-bolt {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #777, #222);
+    border: 1px solid #000;
+}
+
+.rack-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+}
+@media (min-width: 768px) {
+    .rack-grid {
+        grid-template-columns: auto 1fr;
+    }
+}
+
+.rack-graphic {
+    width: 80px;
+    height: 80px;
+    background-color: #0c0d12;
+    border-radius: 8px;
+    border: 1px solid var(--border-highlight);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.2rem;
+    color: var(--crt-text);
+    box-shadow: inset 1px 1px 3px rgba(0,0,0,0.8);
+    text-shadow: 0 0 10px var(--crt-text);
+}
+
+.rack-content-title {
+    font-size: 1.15rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #e2e8f0;
+    margin-bottom: 0.5rem;
+}
+
+.rack-features {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1rem;
+}
+
+.rack-feature-tag {
+    background-color: rgba(255, 255, 255, 0.03);
+    border: 1px dashed rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+    padding: 0.25rem 0.5rem;
+    font-size: 0.75rem;
+    color: #94a3b8;
+}
+
+/* ==========================================================================
+   Experience Timeline (Circuit Board traces)
+   ========================================================================== */
+.circuit-timeline {
+    position: relative;
+    padding-left: 2rem;
+    border-left: 3px solid var(--panel-dark);
+    margin-left: 1rem;
+}
+
+.circuit-node {
+    position: absolute;
+    left: -11px;
+    width: 20px;
+    height: 20px;
+    background-color: var(--panel-bg);
+    border: 4px solid var(--crt-glow);
+    border-radius: 50%;
+    box-shadow: 0 0 8px var(--crt-glow);
+}
+.circuit-node.node-green {
+    border-color: var(--crt-green);
+    box-shadow: 0 0 8px var(--crt-green);
+}
+
+.timeline-card {
+    background-color: var(--panel-dark);
+    border-radius: 8px;
+    padding: 1.5rem;
+    border: 1px solid var(--border-highlight);
+    margin-bottom: 2rem;
+    box-shadow: inset 1px 1px 0 rgba(255,255,255,0.02), 0 4px 6px rgba(0,0,0,0.4);
+}
+
+.timeline-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px dashed rgba(255, 255, 255, 0.08);
+    padding-bottom: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.timeline-period {
+    font-family: var(--font-screen);
+    font-size: 0.8rem;
+    color: var(--crt-text);
+}
+
+/* ==========================================================================
+   Skeuomorphic Lightbox Overlay
+   ========================================================================== */
+.lightbox {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-color: rgba(10, 11, 15, 0.95);
+    z-index: 1000;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+}
+
+.lightbox.active {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.lightbox-frame {
+    background-color: #faf9f6;
+    padding: 20px 20px 60px 20px;
+    border-radius: 4px;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.85);
+    max-width: 800px;
+    width: 100%;
+    transform: scale(0.9) rotate(-1deg);
+    transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    position: relative;
+    border: 2px solid #ddd;
+}
+.lightbox.active .lightbox-frame {
+    transform: scale(1) rotate(0deg);
+}
+
+.lightbox-img {
+    width: 100%;
+    max-height: 500px;
+    object-fit: contain;
+    border: 1px solid #ccc;
+    background: #000;
+}
+
+.lightbox-caption {
+    font-family: var(--font-handwritten);
+    font-size: 2rem;
+    text-align: center;
+    color: #1e293b;
+    margin-top: 15px;
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background-color: #ef4444;
+    border: 2px solid #991b1b;
+    color: white;
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    z-index: 1010;
+}
+.lightbox-close:active {
+    transform: scale(0.95);
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+.console-footer {
+    text-align: center;
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--panel-dark);
+    box-shadow: 0 -1px 0 var(--border-highlight);
+    font-family: var(--font-screen);
+    font-size: 0.75rem;
+    color: #4b5563;
+}
+.console-footer p span {
+    color: var(--crt-glow-dim);
+}
+
+/* ==========================================================================
+   Accessibility & Form Validation Enhancements
+   ========================================================================== */
+
+/* Form validation feedback */
+.typewriter-input:not(:placeholder-shown):valid {
+    border-bottom: 2px solid #22c55e; /* Green */
+}
+.typewriter-input:not(:placeholder-shown):invalid {
+    border-bottom: 2px solid #ef4444; /* Red */
+}
+
+/* Accessibility Focus States */
+.push-button:focus-visible,
+.folder-tab:focus-visible,
+.polaroid-card:focus-visible,
+.lightbox-close:focus-visible {
+    outline: 2px dashed var(--crt-text);
+    outline-offset: 4px;
+}
+
+.toggle-switch-wrapper input:focus-visible + .lever {
+    outline: 2px dashed var(--crt-text);
+    outline-offset: 4px;
+}
+
+/* Social Button Processing State */
+.social-btn.processing {
+    pointer-events: none;
+    background-color: var(--panel-bg);
+    color: var(--crt-green);
+    border-color: var(--crt-green);
+    text-shadow: 0 0 8px var(--crt-green-glow);
+    box-shadow: 
+        inset 1px 2px 3px rgba(0, 0, 0, 0.8),
+        0 0 10px var(--crt-green-glow);
+}
+.social-btn.processing i {
+    color: var(--crt-green);
+}
+
+/* ==========================================================================
+   Responsive Breakpoints (Tablet & Mobile)
+   ========================================================================== */
+
+@media (max-width: 900px) {
+    .crt-screen-container { height: 450px; }
+}
+
+@media (max-width: 768px) {
+    body { padding: 1rem 0.5rem; }
+    .console-container { padding: 1.5rem; border-width: 4px; }
+    
+    .console-header { flex-direction: column; gap: 1.25rem; align-items: stretch; text-align: center; }
+    .system-status { justify-content: center; flex-wrap: wrap; }
+    
+    .crt-title { font-size: 1.4rem; flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+    .crt-screen { padding: 1rem; }
+    
+    .button-grid { grid-template-columns: repeat(2, 1fr); }
+    
+    .folder-tabs { flex-wrap: wrap; justify-content: center; border-bottom: 1px solid var(--panel-dark); margin-bottom: 0; }
+    .folder-tab { border-bottom: 1px solid #111; border-radius: 6px; flex-grow: 1; text-align: center; }
+    .folder-tab.active { transform: translateY(1px); border-bottom-color: var(--panel-bg); }
+    .folder-content { border-radius: 12px; border-top-left-radius: 0; border-top-right-radius: 0; }
+    
+    .paper-sheet { padding: 1.5rem; padding-left: 2.5rem; background-position: 0 0, 20px 0; }
+    .bracket-left { left: 20px; }
+    .bracket-right { right: 20px; }
+    
+    .timeline-card { padding: 1rem; }
+    .circuit-timeline { padding-left: 1.2rem; }
+    .circuit-node { left: -9px; width: 16px; height: 16px; }
+}
+
+@media (max-width: 480px) {
+    body { padding: 0.5rem; }
+    .console-container { padding: 1rem; border-width: 2px; }
+    
+    .brand-logo { font-size: 1.2rem; }
+    .system-status { gap: 1rem; }
+    
+    .crt-screen-container { height: 350px; }
+    .crt-p { font-size: 0.9rem; }
+    
+    .button-grid { grid-template-columns: 1fr; }
+    .gauges-row { grid-template-columns: 1fr; }
+    
+    .rack-module { padding: 1rem; }
+    .rack-graphic { width: 60px; height: 60px; font-size: 1.8rem; }
+    
+    .polaroid-card { width: 100%; max-width: 280px; margin: 0 auto; transform: rotate(0deg); }
+    
+    .paper-sheet { padding: 1rem; padding-left: 1.5rem; background-position: 0 0, 10px 0; }
+    .bracket-left { left: 10px; }
+    .bracket-right { right: 10px; }
+    .typewriter-slot { margin: 14px 5px 0 5px; }
+    
+    .lightbox-frame { padding: 10px 10px 40px 10px; }
+    .lightbox-caption { font-size: 1.2rem; margin-top: 10px; }
+}
+
+/* ==========================================================================
+   System Boot Sequence Overlay
+   ========================================================================== */
+.boot-screen {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-color: #050505;
+    color: var(--crt-text);
+    font-family: var(--font-screen);
+    z-index: 9999;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    overflow: hidden;
+    text-shadow: 0 0 5px var(--crt-glow-dim);
+    transition: opacity 0.8s ease-out, visibility 0.8s;
+}
+.boot-screen.hidden {
+    opacity: 0;
+    visibility: hidden;
+}
+.boot-text {
+    position: relative;
+    z-index: 10001;
+    font-size: 1.1rem;
+    line-height: 1.4;
+    white-space: pre-wrap;
+}
+/* Boot Screen Scanlines */
+.boot-screen::after {
+    content: ' ';
+    display: block;
+    position: absolute;
+    top: 0; left: 0; bottom: 0; right: 0;
+    background-image: 
+        linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.3) 50%);
+    background-size: 100% 4px;
+    z-index: 10000;
+    pointer-events: none;
+    animation: scanline-jitter 6s infinite;
+}
+
+/* ==========================================================================
+   Bio Tab Layout & Profile Photo
+   ========================================================================== */
+.bio-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    align-items: start;
+}
+
+@media (min-width: 768px) {
+    .bio-layout {
+        grid-template-columns: 2.2fr 1fr;
+    }
+}
+
+.bio-text {
+    flex: 1;
+}
+
+.bio-photo-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 1rem 0;
+}
+
+.profile-photo-card {
+    background-color: #faf9f6;
+    padding: 12px 12px 24px 12px;
+    border-radius: 2px;
+    box-shadow: 
+        0 8px 20px rgba(0,0,0,0.6),
+        0 2px 4px rgba(0,0,0,0.4),
+        inset 0 0 20px rgba(0,0,0,0.05);
+    width: 240px;
+    transform: rotate(2.5deg);
+    position: relative;
+    border: 1px solid #ddd;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.profile-photo-card:hover {
+    transform: rotate(0deg) scale(1.03);
+    box-shadow: 
+        0 12px 28px rgba(0,0,0,0.7),
+        0 4px 8px rgba(0,0,0,0.5);
+}
+
+.profile-photo-frame {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    border: 1px solid #ccc;
+    background-color: #111;
+    border-radius: 2px;
+    box-shadow: inset 0 2px 5px rgba(0,0,0,0.5);
+}
+
+.profile-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.95) contrast(1.05) saturate(0.95);
+    transition: filter 0.3s ease;
+}
+
+.profile-photo-card:hover .profile-photo {
+    filter: brightness(1) contrast(1) saturate(1);
+}
+
+.profile-photo-caption {
+    font-family: var(--font-handwritten);
+    font-size: 1.4rem;
+    color: #1e293b;
+    text-align: center;
+    margin-top: 12px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+/* Skeuomorphic Paper Tape */
+.profile-photo-tape-top {
+    position: absolute;
+    top: -15px;
+    left: 30%;
+    width: 90px;
+    height: 24px;
+    background-color: rgba(230, 220, 180, 0.45);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    transform: rotate(-3deg);
+    backdrop-filter: blur(1px);
+    z-index: 10;
+}
+
+.profile-photo-tape-top::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-left: 2px dashed rgba(0,0,0,0.08);
+    border-right: 2px dashed rgba(0,0,0,0.08);
+}
+
+/* ==========================================================================
+   Print Stylesheet (Optimized for Paper/PDF generation)
+   ========================================================================== */
+@media print {
+    body {
+        background: none;
+        color: #000;
+        padding: 0;
+    }
+    .console-container, .beveled-panel, .rack-module, .folder-content, .polaroid-card, .timeline-card {
+        background: none !important;
+        border: 1px solid #ccc !important;
+        box-shadow: none !important;
+        color: #000 !important;
+        page-break-inside: avoid;
+    }
+    .screw, .panel-divider, .system-status, .switches-row, .gauges-row, .typewriter-mechanism, .folder-tabs {
+        display: none !important;
+    }
+    .crt-screen-container {
+        background: none !important;
+        box-shadow: none !important;
+        height: auto !important;
+        border: none !important;
+    }
+    .crt-screen-container::after, .crt-screen-container::before {
+        display: none !important;
+    }
+    .crt-screen {
+        color: #000 !important;
+        text-shadow: none !important;
+        overflow: visible !important;
+        padding: 0 !important;
+    }
+    .crt-title {
+        border-bottom: 2px solid #000 !important;
+        color: #000 !important;
+    }
+    .crt-highlight {
+        background: none !important;
+        color: #000 !important;
+        text-shadow: none !important;
+        font-weight: bold;
+    }
+    .tab-pane {
+        display: block !important; /* Show all tab content when printing */
+        margin-bottom: 2rem;
+    }
+    .text-slate-300, .text-slate-400, .skill-tag, .rack-content-title, .rack-feature-tag {
+        color: #333 !important;
+        border-color: #ccc !important;
+    }
+    h2, h3, h4, p, span, div {
+        text-shadow: none !important;
+    }
+    * {
+        box-shadow: none !important;
+    }
+}
